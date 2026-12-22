@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "lotus-haross-x402-auditor"
+version = "0.2.2"
+description = "x402 402-response auditor MCP, pure JSON check only"
+requires-python = ">=3.10"
+[tool.setuptools]
+py-modules = ["server", "auditor"]

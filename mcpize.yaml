@@ -1,0 +1,24 @@
+version: 1
+name: lotus-haross-x402-auditor
+description: >-
+  Audit a pasted x402 402 Payment Required JSON body for agent-buyer
+  readiness: 0-100 score, payable yes/no, coded issues. Pure check over
+  the supplied JSON; no network call, no wallet, no payment.
+runtime: python
+entry: server.py
+build:
+  install: pip install .
+startCommand:
+  type: stdio
+  command: python
+  args:
+    - server.py
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xc47a70730d39f2207a6506c0FD05E0EE014bBE91"
+  asset: usdc
+  tools:
+    - name: audit_402
+      price: "0.01"
+      description: Full 402-body audit, score 0-100 plus coded issues
